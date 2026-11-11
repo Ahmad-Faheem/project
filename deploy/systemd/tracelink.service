@@ -1,0 +1,29 @@
+[Unit]
+Description=TraceLink FastAPI application
+# Start only after network and PostgreSQL are up
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+# Run as the unprivileged app user, never as root
+User=deploy
+Group=deploy
+WorkingDirectory=/home/deploy/tracelink
+
+# Load DATABASE_URL, BASE_URL etc. from the .env file
+EnvironmentFile=/home/deploy/tracelink/.env
+
+# Bind to localhost only — Nginx is the only thing allowed to talk to the app
+ExecStart=/home/deploy/tracelink/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+
+# If the app crashes, restart it after 3 seconds
+Restart=always
+RestartSec=3
+
+# Hardening (limits what the process can touch)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

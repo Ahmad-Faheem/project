@@ -1,0 +1,6 @@
+# Development / CI tooling. Install with: pip install -r requirements-dev.txt
+pip-audit==2.7.3     # scans dependencies against known CVEs (used in CI)
+bandit==1.8.0        # static security analysis of our own code (used in CI)
+pytest==8.3.4        # test runner
+httpx==0.28.1        # required by FastAPI's TestClient
+alembic==1.14.0      # database migrations

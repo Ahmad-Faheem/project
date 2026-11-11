@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceLink</title>
+  <!-- No inline <style> and no inline <script>: our CSP only allows files from our own origin. -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <h1>TraceLink</h1>
+      <p>Paste a long address, get a short one.</p>
+    </header>
+
+    <!-- No <form action=...> submission: JS calls the JSON API. -->
+    <div class="shortener">
+      <label for="long-url">Long URL</label>
+      <input id="long-url" type="url" placeholder="https://example.com/a/very/long/path" autocomplete="off" spellcheck="false" required>
+      <button id="shorten-btn" type="button">Shorten</button>
+    </div>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="result" class="result" hidden>
+      <div class="row">
+        <span class="k">Short link</span>
+        <a id="short-link" class="v" target="_blank" rel="noopener noreferrer"></a>
+        <button id="copy-btn" type="button" class="ghost">Copy</button>
+      </div>
+      <div class="row">
+        <span class="k">Goes to</span>
+        <span id="long-link" class="v mono"></span>
+      </div>
+      <div class="row">
+        <span class="k">Preview</span>
+        <a id="preview-link" class="v" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+
+    <footer class="note">
+      Add <span class="mono">+</span> to the end of any short link to see where it goes before you visit it.
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

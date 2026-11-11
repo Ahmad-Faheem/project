@@ -1,0 +1,7 @@
+# Tell Grafana to load dashboard JSON files from a folder.
+apiVersion: 1
+providers:
+  - name: TraceLink
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

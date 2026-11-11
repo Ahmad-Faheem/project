@@ -1,0 +1,31 @@
+{
+  "title": "TraceLink",
+  "schemaVersion": 39,
+  "editable": true,
+  "panels": [
+    {
+      "title": "Redirects / sec",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [{"expr": "rate(tracelink_redirects_total[1m])", "legendFormat": "redirects/s"}]
+    },
+    {
+      "title": "Cache hit ratio",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "rate(tracelink_cache_hits_total[5m]) / (rate(tracelink_cache_hits_total[5m]) + rate(tracelink_cache_misses_total[5m]))", "legendFormat": "hit ratio"}]
+    },
+    {
+      "title": "Links created / sec",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [{"expr": "rate(tracelink_links_created_total[1m])", "legendFormat": "created/s"}]
+    },
+    {
+      "title": "Rate-limited / sec",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "rate(tracelink_rate_limited_total[1m])", "legendFormat": "429s/s"}]
+    }
+  ]
+}
